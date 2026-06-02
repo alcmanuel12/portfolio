@@ -1,12 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Server, Monitor, Terminal } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { useT } from "@/hooks/useT";
 import { useSettingsStore } from "@/store/useSettingsStore";
 
 interface SkillCat {
   id:     string;
-  icon:   string;
+  Icon:   LucideIcon;
   label:  { es: string; en: string };
   skills: string[];
 }
@@ -14,19 +16,19 @@ interface SkillCat {
 const SKILL_CATS: SkillCat[] = [
   {
     id:     "backend",
-    icon:   "⬢",
+    Icon:   Server,
     label:  { es: "Backend", en: "Backend" },
     skills: ["Node.js", "NestJS", "Express", "Java", "PHP", "Python", "MongoDB", "MySQL", "PostgreSQL", "Prisma", "REST APIs", "JWT"],
   },
   {
     id:     "frontend",
-    icon:   "⬡",
+    Icon:   Monitor,
     label:  { es: "Frontend", en: "Frontend" },
     skills: ["React", "Angular", "Next.js", "JavaScript", "TypeScript", "Tailwind CSS", "HTML5", "CSS3"],
   },
   {
     id:     "tools",
-    icon:   "◈",
+    Icon:   Terminal,
     label:  { es: "Herramientas", en: "Tools" },
     skills: ["Git", "GitHub", "Docker", "Vercel", "VS Code", "Figma"],
   },
@@ -62,10 +64,10 @@ export default function SkillsSection() {
       </motion.div>
 
       <div className="flex flex-col gap-12">
-        {SKILL_CATS.map(({ id, icon, label, skills }) => (
+        {SKILL_CATS.map(({ id, Icon, label, skills }) => (
           <div key={id}>
             <div className="mb-5 flex items-center gap-3">
-              <span className="text-[color:var(--accent)] opacity-60">{icon}</span>
+              <Icon className="h-4 w-4 text-[color:var(--accent)] opacity-60" aria-hidden="true" />
               <span className="text-xs font-semibold uppercase tracking-[0.3em] text-zinc-500">
                 {label[lang]}
               </span>

@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
+import { Settings2, X } from "lucide-react";
 import { useSettingsStore } from "@/store/useSettingsStore";
 import { useT } from "@/hooks/useT";
 
@@ -42,7 +43,7 @@ export default function SettingsPanel() {
         onClick={() => setOpen((v) => !v)}
         className="fixed right-6 bottom-6 z-50 inline-flex h-14 w-14 items-center justify-center rounded-full border border-zinc-700/60 bg-zinc-900/80 text-zinc-400 shadow-xl shadow-black/50 backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-[color:var(--accent)] hover:text-[color:var(--accent)] focus:outline-none focus:ring-2 focus:ring-[color:var(--accent)]/50"
       >
-        <GearIcon />
+        <Settings2 className="h-6 w-6" aria-hidden="true" />
       </button>
 
       {/* Backdrop */}
@@ -90,7 +91,7 @@ export default function SettingsPanel() {
                 onClick={() => setOpen(false)}
                 className="mt-1 rounded-full p-2 text-zinc-500 transition hover:bg-zinc-800 hover:text-zinc-200"
               >
-                <span aria-hidden="true">✕</span>
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
@@ -225,18 +226,3 @@ function Sub({ children }: { children: React.ReactNode }) {
   return <p className="mt-0.5 text-sm text-zinc-600">{children}</p>;
 }
 
-function GearIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      className="h-6 w-6"
-      aria-hidden="true"
-    >
-      <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" />
-      <path d="M19.4 15a1.5 1.5 0 0 0 .15 1.84l.01.02a2 2 0 0 1-2.82 2.82l-.02-.01a1.5 1.5 0 0 0-1.84-.15 1.5 1.5 0 0 0-.7 1.4 1.5 1.5 0 0 1-1.3 1.2 2 2 0 0 1-2.06-1.3 1.5 1.5 0 0 0-1.4-.7 1.5 1.5 0 0 0-1.84.15l-.02.01a2 2 0 0 1-2.82-2.82l.01-.02a1.5 1.5 0 0 0 .15-1.84 1.5 1.5 0 0 0-1.4-.7 1.5 1.5 0 0 1-1.3-1.2 2 2 0 0 1 1.3-2.06 1.5 1.5 0 0 0 .7-1.4 1.5 1.5 0 0 0-.15-1.84l-.01-.02a2 2 0 0 1 2.82-2.82l.02.01a1.5 1.5 0 0 0 1.84.15 1.5 1.5 0 0 0 .7-1.4 1.5 1.5 0 0 1 1.3-1.2 2 2 0 0 1 2.06 1.3 1.5 1.5 0 0 0 1.4.7 1.5 1.5 0 0 0 1.84-.15l.02-.01a2 2 0 0 1 2.82 2.82l-.01.02a1.5 1.5 0 0 0-.15 1.84 1.5 1.5 0 0 0 1.4.7 1.5 1.5 0 0 1 1.3 1.2 2 2 0 0 1-1.3 2.06 1.5 1.5 0 0 0-.7 1.4Z" />
-    </svg>
-  );
-}

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { GraduationCap, Briefcase } from "lucide-react";
 import { useT } from "@/hooks/useT";
 import { useSettingsStore } from "@/store/useSettingsStore";
 
@@ -121,8 +122,8 @@ export default function ExperienceEducationSection() {
         {/* Education */}
         <div>
           <div className="mb-8 flex items-center gap-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-900 text-sm">
-              🎓
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-900 text-[color:var(--accent)]">
+              <GraduationCap className="h-4 w-4" aria-hidden="true" />
             </span>
             <h3 className="text-sm font-semibold uppercase tracking-widest text-zinc-400">
               {t.experience.education_label}
@@ -134,8 +135,8 @@ export default function ExperienceEducationSection() {
         {/* Experience */}
         <div>
           <div className="mb-8 flex items-center gap-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-900 text-sm">
-              💼
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-900 text-[color:var(--accent)]">
+              <Briefcase className="h-4 w-4" aria-hidden="true" />
             </span>
             <h3 className="text-sm font-semibold uppercase tracking-widest text-zinc-400">
               {t.experience.experience_label}

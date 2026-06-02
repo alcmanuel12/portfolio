@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { useT } from "@/hooks/useT";
 import { useSettingsStore } from "@/store/useSettingsStore";
 
@@ -67,23 +68,10 @@ const ITEM = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.4, 0, 0.2, 1] } },
 };
 
-function ArrowIcon() {
+
+function GithubIcon() {
   return (
-    <svg className="h-3 w-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-function ExternalIcon() {
-  return (
-    <svg className="h-3 w-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M6 3H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-3M9 2h5m0 0v5m0-5L7 10" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-function GitHubIcon() {
-  return (
-    <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
       <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
@@ -106,19 +94,19 @@ function ProjectCard({ project, index, lang }: CardProps) {
       {project.github && (
         <a href={project.github} target="_blank" rel="noopener noreferrer"
           className="flex items-center gap-1.5 text-xs text-zinc-600 transition hover:text-zinc-300">
-          <GitHubIcon />{t.projects.code}
+          <GithubIcon />{t.projects.code}
         </a>
       )}
       {project.demo && (
         <a href={project.demo} target="_blank" rel="noopener noreferrer"
           className="flex items-center gap-1.5 text-xs font-medium text-[color:var(--accent)] transition hover:brightness-110">
-          <ExternalIcon />{t.projects.demo}
+          <ExternalLink className="h-3 w-3" aria-hidden="true" />{t.projects.demo}
         </a>
       )}
       {!project.github && !project.demo && (
         <span className="flex items-center gap-1.5 text-xs text-zinc-700">
           {project.status === "dev" ? t.projects.in_progress : t.projects.coming_soon}
-          <ArrowIcon />
+          <ArrowRight className="h-3 w-3" aria-hidden="true" />
         </span>
       )}
     </div>

@@ -2,6 +2,7 @@
 
 import { useRef, useCallback } from "react";
 import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { useT } from "@/hooks/useT";
 
 const SPRING = { damping: 25, stiffness: 120 };
@@ -177,7 +178,7 @@ export default function HeroSection() {
             className="inline-flex h-11 items-center gap-2 rounded-full bg-[color:var(--accent)] px-7 text-sm font-semibold text-zinc-950 transition hover:brightness-110"
           >
             {t.hero.cta_primary}
-            <ArrowRight />
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
           <a
             href="#about"
@@ -203,16 +204,3 @@ export default function HeroSection() {
   );
 }
 
-function ArrowRight() {
-  return (
-    <svg
-      className="h-3.5 w-3.5"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-    >
-      <path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
